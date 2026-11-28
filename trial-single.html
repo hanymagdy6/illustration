@@ -755,7 +755,7 @@ document.getElementById('langToggle').addEventListener('click',function(){
   var spySecs=[['top',document.getElementById('top')],['about',document.getElementById('about')],['work',document.getElementById('work')],['contact',document.getElementById('contact')]];
   function spy(){
     var cur='top';
-    spySecs.forEach(function(pair){ if(pair[1]&&pair[1].getBoundingClientRect().top<=window.innerHeight*0.4) cur=pair[0]; });
+    var best=-1e9; spySecs.forEach(function(pair){ if(!pair[1]) return; var tp=pair[1].getBoundingClientRect().top; if(tp<=window.innerHeight*0.4 && tp>best){ best=tp; cur=pair[0]; } });
     spyLinks.forEach(function(a){ a.classList.toggle('active',a.getAttribute('data-spy')===cur); });
   }
   var sk=false;
