@@ -180,7 +180,11 @@ footer a{color:#fff;font-weight:700}
 dialog{border:0;border-radius:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:var(--card)}
 .modal-body{height:100%;overflow:auto}
-.proj-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;padding:10px clamp(14px,3vw,28px)}
+.proj-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#123553;border-bottom:2px solid var(--orange);transition:transform .3s ease;color:#fff;padding:10px clamp(14px,3vw,28px)}
+.proj-top.navhide{transform:translateY(-110%)}
+.proj-top:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--orange);transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+[dir="rtl"] .proj-top:before{transform-origin:right}
+@media(prefers-reduced-motion:reduce){.proj-top{transition:none}}
 .proj-back{display:inline-flex;align-items:center;gap:8px;background:none;border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:99px;padding:9px 18px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
 .proj-back:hover{border-color:var(--orange);color:var(--orange)}
 .proj-top .gal-count{color:#c7d3de}
@@ -663,6 +667,19 @@ document.getElementById('langToggle').addEventListener('click',function(){
   });
   addArrows();
 });
+// project view header moves like the Home header: hides while scrolling, returns when it stops, orange progress bar
+(function(){
+  var mb=document.querySelector('.modal-body'),pt=document.querySelector('.proj-top');
+  if(!mb||!pt)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,pt2;
+  mb.addEventListener('scroll',function(){
+    var m=mb.scrollHeight-mb.clientHeight;
+    pt.style.setProperty('--p',(m>0?Math.min(1,Math.max(0,mb.scrollTop/m)):0).toFixed(4));
+    if(reduce)return;
+    pt.classList.add('navhide');clearTimeout(pt2);
+    pt2=setTimeout(function(){pt.classList.remove('navhide');},250);
+  },{passive:true});
+})();
 // ===== Original motion, restored =====
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
